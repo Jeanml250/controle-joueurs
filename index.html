@@ -107,7 +107,7 @@ onValue(dataRef,snapshot=>{
  }
 },error=>setSync("Erreur de lecture : "+error.message,false));
 
-function sortPlayers(players){return[...players].sort((a,b)=>{for(let i=0;i<5;i++){const x=Boolean(a.checks[i]),y=Boolean(b.checks[i]);if(x&&!y)return-1;if(!x&&y)return 1}return a.name.localeCompare(b.name,"fr-CA",{sensitivity:"base",ignorePunctuation:true})})}
+function sortPlayers(players){return[...players].sort((a,b)=>{for(let i=0;i<4;i++){const x=Boolean(a.checks[i]),y=Boolean(b.checks[i]);if(x&&!y)return-1;if(!x&&y)return 1}const p4a=Number(a.checks[4])||0,p4b=Number(b.checks[4])||0;if(p4a!==p4b)return p4b-p4a;return a.name.localeCompare(b.name,"fr-CA",{sensitivity:"base",ignorePunctuation:true})})}
 function render(){renderListSelector();renderGroups();updateStatus()}
 function renderListSelector(){const s=document.getElementById("listSelect");s.innerHTML="";appData.lists.forEach(l=>{const o=document.createElement("option");o.value=l.id;o.textContent=l.name;o.selected=l.id===appData.activeListId;s.appendChild(o)})}
 window.changeList=listId=>{appData.activeListId=listId;localSave();render()};
